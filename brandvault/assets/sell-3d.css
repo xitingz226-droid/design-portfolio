@@ -1,0 +1,314 @@
+/* BrandVault sell stills injected into section.sell — readable 3D */
+section.sell.bv-stills-host {
+  overflow: visible !important;
+  padding: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  background: transparent !important;
+}
+section.sell.bv-stills-host > :not(.bv-stills-board) {
+  display: none !important;
+}
+
+.bv-stills-board {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  position: relative;
+  overflow: visible;
+}
+.bv-stills-board.day {
+  background: linear-gradient(180deg, #f8f9fc 0%, #eef1f8 45%, #f5f6fa 100%);
+  color: #0b0b14;
+}
+.bv-stills-board.night {
+  background: linear-gradient(180deg, #070910 0%, #0b0e18 50%, #05060c 100%);
+  color: #f5f6ff;
+}
+.bv-wash { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.bv-stills-board.day .bv-wash {
+  background:
+    radial-gradient(1000px 520px at 8% 12%, rgba(124, 92, 255, 0.11), transparent 62%),
+    radial-gradient(800px 460px at 92% 70%, rgba(91, 180, 255, 0.09), transparent 58%);
+}
+.bv-stills-board.night .bv-wash {
+  background:
+    radial-gradient(1000px 520px at 10% 14%, rgba(124, 92, 255, 0.28), transparent 60%),
+    radial-gradient(800px 460px at 90% 72%, rgba(125, 255, 179, 0.1), transparent 55%);
+}
+
+.bv-scenes {
+  position: relative; z-index: 1;
+  padding: 100px 0 24px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+.bv-scene {
+  position: relative;
+  height: min(780px, 92vh);
+  width: 100%;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+.bv-stage {
+  position: absolute;
+  inset: 72px 6% 64px 6%;
+  transform-style: preserve-3d;
+  perspective: 1600px;
+}
+
+.bv-ghost {
+  position: absolute; font-weight: 900;
+  font-size: clamp(120px, 14vw, 190px);
+  letter-spacing: -0.08em; opacity: 0.12; z-index: 0;
+  pointer-events: none; line-height: 1;
+}
+.bv-stills-board.day .bv-ghost { color: #6b5cff; opacity: 0.1; }
+.bv-stills-board.night .bv-ghost { color: #a78bff; opacity: 0.14; }
+.bv-scene.right .bv-ghost {
+  right: 4%; top: 20px;
+  transform: perspective(1100px) rotateY(18deg) rotateX(4deg) translateZ(-80px) !important;
+  transform-origin: right center;
+}
+.bv-scene.left .bv-ghost {
+  left: 4%; top: 20px;
+  transform: perspective(1100px) rotateY(-18deg) rotateX(4deg) translateZ(-80px) !important;
+  transform-origin: left center;
+}
+
+.bv-photo {
+  position: absolute; top: 18%;
+  width: min(430px, 34vw);
+  height: min(290px, 34vh);
+  border-radius: 24px; overflow: hidden; z-index: 2; background: #111;
+  isolation: isolate;
+}
+.bv-stills-board.day .bv-photo {
+  box-shadow: 0 32px 64px rgba(10,8,30,.26);
+  border: 1px solid rgba(255,255,255,.42);
+}
+.bv-stills-board.night .bv-photo {
+  box-shadow: 0 32px 64px rgba(0,0,0,.55);
+  border: 1px solid rgba(255,255,255,.14);
+}
+.bv-scene.right .bv-photo {
+  left: 2%;
+  transform: perspective(1000px) rotateY(-24deg) rotateX(-6deg) translateZ(28px) !important;
+  transform-origin: left center;
+}
+.bv-scene.left .bv-photo {
+  right: 2%;
+  transform: perspective(1000px) rotateY(24deg) rotateX(-6deg) translateZ(28px) !important;
+  transform-origin: right center;
+}
+.bv-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  -webkit-filter: none !important;
+}
+
+.bv-photo-ring {
+  position: absolute; top: calc(18% - 12px);
+  width: min(450px, 36vw); height: min(310px, 36vh);
+  border-radius: 28px; z-index: 1; pointer-events: none;
+  border: 1px solid rgba(167,139,255,.28);
+  background: transparent !important;
+}
+.bv-scene.right .bv-photo-ring {
+  left: 1%;
+  transform: perspective(1000px) rotateY(-24deg) rotateX(-6deg) translateZ(12px) !important;
+  transform-origin: left center;
+}
+.bv-scene.left .bv-photo-ring {
+  right: 1%;
+  transform: perspective(1000px) rotateY(24deg) rotateX(-6deg) translateZ(12px) !important;
+  transform-origin: right center;
+}
+
+.bv-copy {
+  position: absolute; top: 8%;
+  width: min(480px, 40vw); z-index: 4;
+  transform-style: preserve-3d;
+}
+.bv-scene.right .bv-copy { right: 7%; left: auto; }
+.bv-scene.left .bv-copy { left: 7%; right: auto; }
+
+.bv-copy h2 {
+  font-weight: 900; letter-spacing: -0.045em; line-height: 0.96;
+  font-size: clamp(36px, 4.2vw, 64px);
+  margin: 0; padding: 8px 4px;
+  overflow: visible !important;
+  display: inline-block; max-width: 100%;
+}
+.bv-stills-board.day .bv-copy h2 {
+  color: #0b0b14;
+  text-shadow: 0 8px 28px rgba(20,16,50,.08);
+}
+.bv-stills-board.night .bv-copy h2 {
+  color: #f7f8ff;
+  text-shadow: 0 8px 28px rgba(0,0,0,.4);
+}
+.bv-scene.mid .bv-copy h2 { font-size: clamp(32px, 3.6vw, 52px); }
+.bv-scene.long .bv-copy h2 { font-size: clamp(28px, 3.1vw, 42px); line-height: 1.02; }
+.bv-scene.right .bv-copy h2 {
+  transform: perspective(1100px) rotateY(22deg) rotateX(3deg) translateZ(36px) !important;
+  transform-origin: right center;
+}
+.bv-scene.left .bv-copy h2 {
+  transform: perspective(1100px) rotateY(-22deg) rotateX(3deg) translateZ(36px) !important;
+  transform-origin: left center;
+}
+
+.bv-body {
+  display: block; width: fit-content; max-width: min(340px, 36vw);
+  margin-top: 28px;
+  font-size: 16px; line-height: 1.5; font-weight: 500;
+  padding: 12px 16px; border-radius: 14px;
+  backdrop-filter: blur(14px) saturate(140%);
+  position: relative; z-index: 1;
+}
+.bv-stills-board.day .bv-body {
+  background: rgba(255,255,255,.95);
+  border: 1px solid rgba(255,255,255,.98);
+  color: #3f4a5c;
+  box-shadow: 0 10px 28px rgba(16,12,32,.12);
+}
+.bv-stills-board.night .bv-body {
+  background: rgba(22,24,44,.95);
+  border: 1px solid rgba(255,255,255,.16);
+  color: #e8ebf5;
+  box-shadow: 0 10px 28px rgba(0,0,0,.42);
+}
+
+.bv-chip {
+  position: absolute; z-index: 5; padding: 8px 13px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  backdrop-filter: blur(12px); bottom: 6%;
+}
+.bv-stills-board.day .bv-chip {
+  background: rgba(255,255,255,.86);
+  border: 1px solid rgba(124,92,255,.28); color: #5b4ad6;
+}
+.bv-stills-board.night .bv-chip {
+  background: rgba(28,30,55,.88);
+  border: 1px solid rgba(167,139,255,.4); color: #c4b5ff;
+}
+.bv-scene.right .bv-chip {
+  left: 4%;
+  transform: perspective(1000px) rotateY(-20deg) translateZ(28px) !important;
+}
+.bv-scene.left .bv-chip {
+  right: 4%;
+  transform: perspective(1000px) rotateY(20deg) translateZ(28px) !important;
+}
+
+.bv-try-wrap {
+  position: relative; z-index: 2;
+  display: flex; justify-content: center; padding: 16px 0 52px;
+}
+.bv-try {
+  height: 52px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 700 18px Inter, Arial, sans-serif; letter-spacing: .04em; padding: 0 36px;
+  color: #fff; background: linear-gradient(135deg, #7c5cff, #5b8cff);
+  box-shadow: 0 16px 40px rgba(91,140,255,.35);
+}
+
+/* Scroll entrance: opacity + motion baked into each 3D transform (no parent flatten) */
+.bv-scene:not(.is-in) .bv-ghost,
+.bv-scene:not(.is-in) .bv-photo-ring,
+.bv-scene:not(.is-in) .bv-photo,
+.bv-scene:not(.is-in) .bv-copy,
+.bv-scene:not(.is-in) .bv-chip {
+  opacity: 0;
+}
+.bv-scene:not(.is-in).right .bv-ghost {
+  transform: perspective(1100px) rotateY(18deg) rotateX(4deg) translateZ(-80px) translateY(28px) scale(0.98) !important;
+}
+.bv-scene:not(.is-in).left .bv-ghost {
+  transform: perspective(1100px) rotateY(-18deg) rotateX(4deg) translateZ(-80px) translateY(28px) scale(0.98) !important;
+}
+.bv-scene:not(.is-in).right .bv-photo,
+.bv-scene:not(.is-in).right .bv-photo-ring {
+  transform: perspective(1000px) rotateY(-24deg) rotateX(-6deg) translateZ(28px) translateY(28px) scale(0.98) !important;
+}
+.bv-scene:not(.is-in).left .bv-photo,
+.bv-scene:not(.is-in).left .bv-photo-ring {
+  transform: perspective(1000px) rotateY(24deg) rotateX(-6deg) translateZ(28px) translateY(28px) scale(0.98) !important;
+}
+.bv-scene:not(.is-in).right .bv-copy h2 {
+  transform: perspective(1100px) rotateY(22deg) rotateX(3deg) translateZ(36px) translateY(28px) scale(0.98) !important;
+}
+.bv-scene:not(.is-in).left .bv-copy h2 {
+  transform: perspective(1100px) rotateY(-22deg) rotateX(3deg) translateZ(36px) translateY(28px) scale(0.98) !important;
+}
+.bv-scene:not(.is-in) .bv-copy { /* opacity only — do not flatten h2 3D */ }
+.bv-scene:not(.is-in).right .bv-chip {
+  transform: perspective(1000px) rotateY(-20deg) translateZ(28px) translateY(28px) scale(0.98) !important;
+}
+.bv-scene:not(.is-in).left .bv-chip {
+  transform: perspective(1000px) rotateY(20deg) translateZ(28px) translateY(28px) scale(0.98) !important;
+}
+
+.bv-scene .bv-ghost,
+.bv-scene .bv-photo-ring,
+.bv-scene .bv-photo,
+.bv-scene .bv-copy,
+.bv-scene .bv-copy h2,
+.bv-scene .bv-chip {
+  transition:
+    opacity 600ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    transform 600ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.bv-scene .bv-ghost { transition-delay: 0ms; }
+.bv-scene .bv-photo-ring { transition-delay: 70ms; }
+.bv-scene .bv-photo { transition-delay: 140ms; }
+.bv-scene .bv-copy { transition-delay: 210ms; }
+.bv-scene .bv-copy h2 { transition-delay: 210ms; }
+.bv-scene .bv-chip { transition-delay: 280ms; }
+
+.bv-scene.is-in .bv-ghost,
+.bv-scene.is-in .bv-photo-ring,
+.bv-scene.is-in .bv-photo,
+.bv-scene.is-in .bv-copy,
+.bv-scene.is-in .bv-chip {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bv-scene .bv-ghost,
+  .bv-scene .bv-photo-ring,
+  .bv-scene .bv-photo,
+  .bv-scene .bv-copy,
+  .bv-scene .bv-copy h2,
+  .bv-scene .bv-chip {
+    transition: none !important;
+    opacity: 1 !important;
+  }
+  .bv-scene:not(.is-in).right .bv-ghost {
+    transform: perspective(1100px) rotateY(18deg) rotateX(4deg) translateZ(-80px) !important;
+  }
+  .bv-scene:not(.is-in).left .bv-ghost {
+    transform: perspective(1100px) rotateY(-18deg) rotateX(4deg) translateZ(-80px) !important;
+  }
+  .bv-scene:not(.is-in).right .bv-photo,
+  .bv-scene:not(.is-in).right .bv-photo-ring {
+    transform: perspective(1000px) rotateY(-24deg) rotateX(-6deg) translateZ(28px) !important;
+  }
+  .bv-scene:not(.is-in).left .bv-photo,
+  .bv-scene:not(.is-in).left .bv-photo-ring {
+    transform: perspective(1000px) rotateY(24deg) rotateX(-6deg) translateZ(28px) !important;
+  }
+  .bv-scene:not(.is-in).right .bv-copy h2 {
+    transform: perspective(1100px) rotateY(22deg) rotateX(3deg) translateZ(36px) !important;
+  }
+  .bv-scene:not(.is-in).left .bv-copy h2 {
+    transform: perspective(1100px) rotateY(-22deg) rotateX(3deg) translateZ(36px) !important;
+  }
+  .bv-scene:not(.is-in).right .bv-chip {
+    transform: perspective(1000px) rotateY(-20deg) translateZ(28px) !important;
+  }
+  .bv-scene:not(.is-in).left .bv-chip {
+    transform: perspective(1000px) rotateY(20deg) translateZ(28px) !important;
+  }
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>BrandVault BrandVault Sell Stills</title>
+<style>
+@font-face{font-family:InterLocal;src:local('Inter'),local('Inter Variable');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:InterLocal,Inter,Arial,sans-serif;background:#0a0a0f;padding:32px 0}
+.board{width:1440px;margin:32px auto;position:relative;overflow:visible}
+.board.day{background:linear-gradient(180deg,#f8f9fc 0%,#eef1f8 45%,#f5f6fa 100%);color:#0b0b14}
+.board.night{background:linear-gradient(180deg,#070910 0%,#0b0e18 50%,#05060c 100%);color:#f5f6ff}
+.wash{position:absolute;inset:0;pointer-events:none;z-index:0}
+.day .wash{background:
+  radial-gradient(1000px 520px at 8% 12%,rgba(124,92,255,.11),transparent 62%),
+  radial-gradient(800px 460px at 92% 70%,rgba(91,180,255,.09),transparent 58%),
+  radial-gradient(700px 400px at 50% 100%,rgba(255,255,255,.7),transparent 68%)}
+.night .wash{background:
+  radial-gradient(1000px 520px at 10% 14%,rgba(124,92,255,.28),transparent 60%),
+  radial-gradient(800px 460px at 90% 72%,rgba(125,255,179,.10),transparent 55%),
+  radial-gradient(600px 360px at 50% 100%,rgba(50,60,110,.4),transparent 70%)}
+
+.scenes{position:relative;z-index:1;padding:120px 0 28px;display:flex;flex-direction:column;gap:24px}
+.scene{
+  position:relative;height:840px;width:1440px;
+  perspective:1600px;transform-style:preserve-3d;
+  overflow:visible;
+}
+.stage{
+  position:absolute;inset:88px 100px 80px 100px;
+  transform-style:preserve-3d;perspective:1600px;
+}
+
+/* Ghost number only — no empty depth slabs, no kickers */
+.ghost{
+  position:absolute;font-weight:900;font-size:190px;letter-spacing:-0.08em;
+  line-height:.8;pointer-events:none;z-index:0;white-space:nowrap;user-select:none;
+}
+.day .ghost{color:#7C5CFF;opacity:.10}
+.night .ghost{color:#C4B5FF;opacity:.15}
+.scene.right .ghost{
+  right:16px;top:48px;
+  transform:perspective(1100px) rotateY(20deg) rotateX(5deg) translateZ(-80px);
+  transform-origin:right center;
+}
+.scene.left .ghost{
+  left:16px;top:48px;
+  transform:perspective(1100px) rotateY(-20deg) rotateX(5deg) translateZ(-80px);
+  transform-origin:left center;
+}
+
+.photo{
+  position:absolute;top:150px;width:430px;height:290px;
+  border-radius:24px;overflow:hidden;z-index:2;background:#111;
+  isolation:isolate;
+}
+.day .photo{box-shadow:0 32px 64px rgba(10,8,30,.26);border:1px solid rgba(255,255,255,.42)}
+.night .photo{box-shadow:0 32px 64px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14)}
+.scene.right .photo{
+  left:56px;
+  transform:perspective(1000px) rotateY(-24deg) rotateX(-6deg) translateZ(28px);
+  transform-origin:left center;
+}
+.scene.left .photo{
+  right:56px;
+  transform:perspective(1000px) rotateY(24deg) rotateX(-6deg) translateZ(28px);
+  transform-origin:right center;
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:none !important;opacity:1 !important;mix-blend-mode:normal !important}
+
+.photo-ring{
+  position:absolute;top:138px;width:450px;height:310px;border-radius:28px;z-index:1;pointer-events:none;
+  border:1px solid rgba(167,139,255,.28);background:transparent;
+}
+.scene.right .photo-ring{
+  left:46px;
+  transform:perspective(1000px) rotateY(-24deg) rotateX(-6deg) translateZ(12px);
+  transform-origin:left center;
+}
+.scene.left .photo-ring{
+  right:46px;
+  transform:perspective(1000px) rotateY(24deg) rotateX(-6deg) translateZ(12px);
+  transform-origin:right center;
+}
+
+.copy{
+  position:absolute;top:64px;width:480px;z-index:4;
+  transform-style:preserve-3d;
+}
+.scene.right .copy{ right:96px;left:auto; }
+.scene.left .copy{ left:96px;right:auto; }
+
+.scene.right h2{
+  transform:perspective(1100px) rotateY(22deg) rotateX(3deg) translateZ(36px);
+  transform-origin:right center;
+  display:inline-block;max-width:100%;
+}
+.scene.left h2{
+  transform:perspective(1100px) rotateY(-22deg) rotateX(3deg) translateZ(36px);
+  transform-origin:left center;
+  display:inline-block;max-width:100%;
+}
+
+h2{
+  font-weight:900;letter-spacing:-0.045em;line-height:.96;
+  font-size:64px;margin:0;padding:8px 4px;
+}
+.day h2{color:#0b0b14;text-shadow:0 8px 28px rgba(20,16,50,.08)}
+.night h2{color:#f7f8ff;text-shadow:0 8px 28px rgba(0,0,0,.4)}
+.scene.mid h2{font-size:52px}
+.scene.long h2{font-size:42px;line-height:1.02}
+
+.body{
+  display:block;width:fit-content;max-width:340px;
+  margin-top:28px;
+  font-size:16px;line-height:1.5;font-weight:500;
+  padding:12px 16px;border-radius:14px;
+  backdrop-filter:blur(14px) saturate(140%);
+  position:relative;z-index:1;
+}
+.day .body{
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(255,255,255,.98);
+  color:#3F4A5C;
+  box-shadow:0 10px 28px rgba(16,12,32,.12);
+}
+.night .body{
+  background:rgba(22,24,44,.95);
+  border:1px solid rgba(255,255,255,.16);
+  color:#E8EBF5;
+  box-shadow:0 10px 28px rgba(0,0,0,.42);
+}
+
+.chip{
+  position:absolute;z-index:5;padding:8px 13px;border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  backdrop-filter:blur(12px);
+}
+.day .chip{background:rgba(255,255,255,.86);border:1px solid rgba(124,92,255,.28);color:#5B4AD6}
+.night .chip{background:rgba(28,30,55,.88);border:1px solid rgba(167,139,255,.4);color:#C4B5FF}
+.scene.right .chip{
+  left:56px;bottom:48px;
+  transform:perspective(1000px) rotateY(-20deg) translateZ(28px);
+}
+.scene.left .chip{
+  right:56px;bottom:48px;
+  transform:perspective(1000px) rotateY(20deg) translateZ(28px);
+}
+
+.try-wrap{position:relative;z-index:2;display:flex;justify-content:center;padding:16px 0 52px}
+.try{
+  min-width:200px;height:58px;border:0;border-radius:999px;background:#6B4EFF;color:#fff;
+  font:700 18px InterLocal,Arial;letter-spacing:.04em;padding:0 36px;
+  box-shadow:0 16px 40px rgba(107,78,255,.35);
+}
+</style>
+</head>
+<body>
+<section class="board day" id="day-sell">
+  <div class="wash"></div>
+  <div class="scenes">
+    <article class="scene right"><div class="stage">
+      <div class="ghost">01</div><div class="photo-ring"></div>
+      <div class="photo"><img src="brand/sell/check-01.webp" alt="" /></div>
+      <div class="copy"><h2>Logo check</h2><div class="body">Check your name and logo for similar trademarks before you file.</div></div>
+      <div class="chip">Live scan</div>
+    </div></article>
+    <article class="scene left mid"><div class="stage">
+      <div class="ghost">02</div><div class="photo-ring"></div>
+      <div class="photo"><img src="brand/sell/logo-01.webp" alt="" /></div>
+      <div class="copy"><h2>Creative logo<br>design</h2><div class="body">Ask the Agent to develop a creative logo direction.</div></div>
+      <div class="chip">Agent draft</div>
+    </div></article>
+    <article class="scene right long"><div class="stage">
+      <div class="ghost">03</div><div class="photo-ring"></div>
+      <div class="photo"><img src="brand/sell/watch-01.webp" alt="" /></div>
+      <div class="copy"><h2>Asset infringement<br>monitoring</h2><div class="body">Watch journals and marketplaces for infringement of your assets.</div></div>
+      <div class="chip">24/7 watch</div>
+    </div></article>
+    <article class="scene left mid"><div class="stage">
+      <div class="ghost">04</div><div class="photo-ring"></div>
+      <div class="photo"><img src="brand/sell/law-01.webp" alt="" /></div>
+      <div class="copy"><h2>Contact our<br>lawyer team</h2><div class="body">Talk to a trademark lawyer and prepare a referral.</div></div>
+      <div class="chip">Lawyer desk</div>
+    </div></article>
+  </div>
+  <div class="try-wrap"><button class="try">TRY for free</button></div>
+</section>
+
+<section class="board night" id="night-sell">
+  <div class="wash"></div>
+  <div class="scenes">
+    <article class="scene right"><div class="stage">
+      <div class="ghost">01</div><div class="photo-ring"></div>
+      <div class="photo"><img src="brand/sell/check-01.webp" alt="" /></div>
+      <div class="copy"><h2>Logo check</h2><div class="body">Check your name and logo for similar trademarks before you file.</div></div>
+      <div class="chip">Live scan</div>
+    </div></article>
+    <article class="scene left mid"><div class="stage">
+      <div class="ghost">02</div><div class="photo-ring"></div>
+      <div class="photo"><img src="brand/sell/logo-01.webp" alt="" /></div>
+      <div class="copy"><h2>Creative logo<br>design</h2><div class="body">Ask the Agent to develop a creative logo direction.</div></div>
+      <div class="chip">Agent draft</div>
+    </div></article>
+    <article class="scene right long"><div class="stage">
+      <div class="ghost">03</div><div class="photo-ring"></div>
+      <div class="photo"><img src="brand/sell/watch-01.webp" alt="" /></div>
+      <div class="copy"><h2>Asset infringement<br>monitoring</h2><div class="body">Watch journals and marketplaces for infringement of your assets.</div></div>
+      <div class="chip">24/7 watch</div>
+    </div></article>
+    <article class="scene left mid"><div class="stage">
+      <div class="ghost">04</div><div class="photo-ring"></div>
+      <div class="photo"><img src="brand/sell/law-01.webp" alt="" /></div>
+      <div class="copy"><h2>Contact our<br>lawyer team</h2><div class="body">Talk to a trademark lawyer and prepare a referral.</div></div>
+      <div class="chip">Lawyer desk</div>
+    </div></article>
+  </div>
+  <div class="try-wrap"><button class="try">TRY for free</button></div>
+</section>
+</body>
+</html>
